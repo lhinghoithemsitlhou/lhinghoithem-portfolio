@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const genres = [
+  'Literary Suspense',
+  'Thrillers & Mysteries',
+  'Gothic & Speculative Fiction',
+  'Feminist Literature',
+  'Poetry (History, War & Social Themes)',
+  'Classical & Medieval Literature',
+  'Folktale Translation',
+];
+---
+
+<BaseLayout title="The Basics | Lhinghoithem Sitlhou">
+  <section class="section">
+    <div class="container basics-grid">
+      <div>
+        <div class="portrait-frame">
+          <img
+            src="/images/basics-courtyard.jpg"
+            alt="Lhinghoithem Sitlhou portrait in garden courtyard"
+          />
+        </div>
+        <div class="portrait-caption">Chandigarh &amp; Manipur</div>
+      </div>
+
+      <div>
+        <span class="eyebrow">About the Author</span>
+        <h1 class="section-title" style="margin-bottom: 1.2rem;">the basics.</h1>
+
+        <p style="font-size: 1.06rem; color: var(--ink);">
+          <strong>Lhinghoithem Sitlhou</strong> is a writer, editor, translator, and Assistant Professor of English based in Kangpokpi, Manipur. She holds an MA in English Literature (2025) and a B.Com (Hons) (2023) from Post Graduate Government College for Girls, Sector 42, Chandigarh (Panjab University).
+        </p>
+
+        <p style="color: var(--ink-soft);">
+          In the classroom, she teaches more than sixty undergraduate students daily across classical and canonical works including Homer's <em>Iliad</em>, Sophocles' <em>Oedipus Rex</em>, and Geoffrey Chaucer's <em>The Canterbury Tales</em> alongside regional epics. Outside the lecture hall, she served as Chief Student Editor of her college annual magazine, <em>Shikhar</em> (2024-25), won a national-level English essay award from PCRA (Government of India), and translates Thadou Kuki oral folklore into English.
+        </p>
+
+        <h2 style="font-size: 1.35rem; margin-top: 2.2rem; margin-bottom: 0.6rem;">
+          Reading &amp; Review Interests
+        </h2>
+        <p style="color: var(--ink-soft); margin-bottom: 0.8rem;">
+          She reads primarily fiction and verse, and is particularly drawn to dark, character-driven stories with strong thematic weight like Mary Shelley's <em>Frankenstein</em>:
+        </p>
+
+        <div class="genre-pills">
+          {genres.map((g) => (
+            <span class="genre-pill">{g}</span>
+          ))}
+        </div>
+
+        <h2 style="font-size: 1.35rem; margin-top: 2rem; margin-bottom: 0.6rem;">
+          Quick Credentials
+        </h2>
+        <ul style="color: var(--ink-soft); padding-left: 1.2rem; margin-top: 0.4rem;">
+          <li><strong>Assistant Professor of English</strong>, Kanggui Christian College, Manipur</li>
+          <li><strong>MA in English Literature</strong>, Panjab University (PGGCG-42, Chandigarh, 2025; 1st in Aggregate 2023-24)</li>
+          <li><strong>B.Com (Hons)</strong>, Panjab University (PGGCG-42, Chandigarh, 2023)</li>
+          <li><strong>Chief Student Editor</strong>, <em>Shikhar</em> Annual Magazine (2024-25)</li>
+          <li><strong>National Best English Essay Winner</strong>, PCRA, Ministry of Petroleum &amp; Natural Gas</li>
+        </ul>
+
+        <div class="btn-row">
+          <a href="/docs/Lhinghoithem_Sitlhou_CV.pdf" target="_blank" class="btn btn-primary">Download Editorial CV</a>
+          <a href="/works" class="btn btn-outline">Browse Works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

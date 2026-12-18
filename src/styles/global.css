@@ -1,0 +1,528 @@
+:root {
+  --bg-cream: #fffcf4;
+  --bg-linen: #f7f0e4;
+  --bg-blush: #f5ebe6;
+  --ink: #161412;
+  --ink-soft: #4e4741;
+  --ink-muted: #7a7067;
+  --accent-rose: #9e3b42;
+  --accent-earth: #8e5438;
+  --border: #e5dccf;
+  --font-display: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-prose: 'Lora', Georgia, serif;
+  --font-nav: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-prose);
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-rose);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1120px, 90vw);
+  margin: 0 auto;
+}
+
+.container-narrow {
+  width: min(720px, 90vw);
+  margin: 0 auto;
+}
+
+/* Header & Navigation (Amanda Lovelace + Rupi Kaur fusion) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 252, 244, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 0;
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: var(--ink);
+}
+
+.brand-wordmark:hover {
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.6rem 2.2rem;
+}
+
+.site-nav a {
+  font-family: var(--font-nav);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+  position: relative;
+  padding-bottom: 3px;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--accent-rose);
+}
+
+.site-nav a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent-rose);
+}
+
+/* Eyebrows & Headings */
+.eyebrow {
+  font-family: var(--font-nav);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--accent-earth);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-nav);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.75rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg-cream);
+}
+
+.btn-primary:hover {
+  background: var(--accent-rose);
+  border-color: var(--accent-rose);
+  color: var(--bg-cream);
+}
+
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--bg-cream);
+}
+
+/* Hero Section */
+.hero {
+  padding: 4.5rem 0 5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 4.5vw, 3.7rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent-rose);
+}
+
+.hero-lead {
+  font-size: 1.12rem;
+  color: var(--ink-soft);
+  max-width: 540px;
+  margin-bottom: 0.5rem;
+}
+
+.portrait-frame {
+  position: relative;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 45px rgba(22, 20, 18, 0.06);
+}
+
+.portrait-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portrait-caption {
+  font-family: var(--font-nav);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-top: 0.7rem;
+}
+
+/* Rupi Kaur style Poetry Interlude Band */
+.verse-band {
+  background: var(--bg-linen);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 4.5rem 0;
+  text-align: center;
+}
+
+.botanical-icon {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 1.4rem;
+  color: var(--accent-earth);
+  opacity: 0.85;
+}
+
+.verse-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  line-height: 1.65;
+  max-width: 640px;
+  margin: 0 auto 1.2rem;
+  color: var(--ink);
+}
+
+.verse-cite {
+  font-family: var(--font-nav);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Works Grid */
+.section {
+  padding: 5rem 0;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 3.2rem;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.75rem;
+}
+
+.filter-btn {
+  font-family: var(--font-nav);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg-cream);
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2.2rem;
+}
+
+.work-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 2.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-earth);
+  box-shadow: 0 16px 36px rgba(22, 20, 18, 0.06);
+}
+
+.work-card-img {
+  width: 100%;
+  height: 195px;
+  object-fit: cover;
+  margin-bottom: 1.35rem;
+  border: 1px solid var(--border);
+}
+
+.work-meta {
+  font-family: var(--font-nav);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-rose);
+  margin-bottom: 0.65rem;
+}
+
+.work-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  margin-bottom: 0.7rem;
+  line-height: 1.3;
+}
+
+.work-excerpt {
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  margin: 0 0 1.5rem;
+}
+
+.read-link {
+  font-family: var(--font-nav);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  align-self: flex-start;
+  padding-bottom: 2px;
+}
+
+.read-link:hover {
+  color: var(--accent-rose);
+  border-color: var(--accent-rose);
+}
+
+/* Amanda Lovelace style Basics / Split Bio */
+.basics-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.genre-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.1rem 0 1.8rem;
+}
+
+.genre-pill {
+  font-family: var(--font-nav);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.9rem;
+  background: var(--bg-linen);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+/* Single Work Article Page */
+.article-header {
+  text-align: center;
+  padding: 4rem 0 2.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+
+.article-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  max-width: 780px;
+  margin: 0.5rem auto 0.8rem;
+}
+
+.article-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin: 0 auto 1rem;
+}
+
+.article-meta {
+  font-family: var(--font-nav);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.article-cover {
+  margin: 0 auto 2.75rem;
+  max-width: 760px;
+  border: 1px solid var(--border);
+  padding: 10px;
+  background: #ffffff;
+}
+
+.article-cover img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+}
+
+.prose {
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: var(--ink);
+  padding-bottom: 4rem;
+}
+
+.prose h2, .prose h3 {
+  font-family: var(--font-serif);
+  margin-top: 2.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.prose p {
+  margin: 0 0 1.4rem;
+}
+
+.prose blockquote {
+  margin: 2rem 0;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  border-left: 2px solid var(--accent-rose);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.prose.poetry-body {
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: 1.14rem;
+  line-height: 1.95;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-linen);
+  padding: 3.5rem 0;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+  margin: 1.2rem 0;
+}
+
+.footer-links a {
+  font-family: var(--font-nav);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.footer-copy {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 1.2rem;
+}
+
+@media (max-width: 860px) {
+  .hero-grid,
+  .basics-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .hero {
+    padding: 2.8rem 0 3.5rem;
+  }
+}

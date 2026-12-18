@@ -1,0 +1,51 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: works
+    label: Published Works (Poems, Reviews, Essays)
+    type: collection
+    path: src/content/works
+    view:
+      fields: [ title, category, date, featured ]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: subtitle
+        label: Subtitle (optional)
+        type: string
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [ Essay, Book Review, Poetry, Translation, Editorial ]
+        required: true
+      - name: date
+        label: Date (YYYY-MM-DD)
+        type: string
+        default: "2026-12-19"
+        required: true
+      - name: publication
+        label: Publication / Venue (optional)
+        type: string
+      - name: excerpt
+        label: Short Card Summary (1-2 sentences)
+        type: text
+        required: true
+      - name: coverImage
+        label: Cover Image (optional)
+        type: image
+      - name: featured
+        label: Feature on Homepage
+        type: boolean
+        default: true
+      - name: order
+        label: Sort Order (1 = top)
+        type: number
+        default: 5
+      - name: body
+        label: Full Text of Piece
+        type: rich-text

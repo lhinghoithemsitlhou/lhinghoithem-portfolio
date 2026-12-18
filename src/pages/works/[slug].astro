@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return works.map((work) => ({
+    params: { slug: work.id },
+    props: { work },
+  }));
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+const isPoetry = work.data.category === 'Poetry';
+---
+
+<BaseLayout title={`${work.data.title} | Lhinghoithem Sitlhou`} description={work.data.excerpt}>
+  <article>
+    <header class="article-header">
+      <div class="container">
+        <span class="eyebrow">{work.data.category}</span>
+        <h1 class="article-title">{work.data.title}</h1>
+        {work.data.subtitle && <p class="article-subtitle">{work.data.subtitle}</p>}
+        <div class="article-meta">
+          By Lhinghoithem Sitlhou
+          {work.data.publication ? `  |  ${work.data.publication}` : ''}
+        </div>
+      </div>
+    </header>
+
+    <div class="container-narrow">
+      {work.data.coverImage && (
+        <div class="article-cover">
+          <img src={work.data.coverImage} alt={work.data.title} />
+        </div>
+      )}
+
+      <div class={`prose ${isPoetry ? 'poetry-body' : ''}`}>
+        <Content />
+      </div>
+
+      <div style="border-top: 1px solid var(--border); padding: 2rem 0 4.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <a href="/works" class="read-link">&larr; Back to All Works</a>
+        <a href="/contact" class="read-link">Commission or Contact &rarr;</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

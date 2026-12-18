@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allWorks = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+const categories = ['All', 'Essay', 'Book Review', 'Poetry', 'Translation', 'Editorial'];
+---
+
+<BaseLayout title="Selected Works | Lhinghoithem Sitlhou">
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Literary Archive</span>
+        <h1 class="section-title">selected works.</h1>
+        <p style="color: var(--ink-soft); margin: 0;">
+          Essays, book criticism, original poetry, folktale translations, and editorial writing.
+        </p>
+      </div>
+
+      <div class="filter-tabs" id="work-filters">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`filter-btn ${idx === 0 ? 'active' : ''}`}
+            data-filter={cat}
+          >
+            {cat === 'All' ? 'All Works' : cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="works-grid" id="works-list">
+        {allWorks.map((work) => (
+          <article class="work-card" data-category={work.data.category}>
+            <div>
+              {work.data.coverImage && (
+                <img
+                  src={work.data.coverImage}
+                  alt={work.data.title}
+                  class="work-card-img"
+                  loading="lazy"
+                />
+              )}
+              <div class="work-meta">
+                {work.data.category}
+                {work.data.publication ? `  |  ${work.data.publication}` : ''}
+              </div>
+              <h2 class="work-title">
+                <a href={`/works/${work.id}`}>{work.data.title}</a>
+              </h2>
+              <p class="work-excerpt">{work.data.excerpt}</p>
+            </div>
+            <a href={`/works/${work.id}`} class="read-link">Read Full Piece</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#work-filters .filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('#works-list .work-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter || 'All';
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        cards.forEach((card) => {
+          if (selected === 'All' || card.dataset.category === selected) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>
