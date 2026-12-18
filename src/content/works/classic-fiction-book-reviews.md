@@ -5,6 +5,7 @@ category: "Book Review"
 date: "2025-03-01"
 publication: "Shikhar (PGGCG-42 Annual Magazine, 2024-25)"
 excerpt: "From Shelley's dark meditation on ambition and isolation in Frankenstein to Wilde's portrait of curated vanity in Dorian Gray."
+coverImage: "/images/classic-fiction-reviews.jpg"
 featured: true
 order: 4
 ---

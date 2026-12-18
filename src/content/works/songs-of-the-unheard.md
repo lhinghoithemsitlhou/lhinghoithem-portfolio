@@ -5,6 +5,7 @@ category: "Poetry"
 date: "2025-03-01"
 publication: "Shikhar (PGGCG-42 Annual Magazine, 2024-25)"
 excerpt: "I watch from a distance, where days pass softly, the kettle hums, traffic moves, and I do not think of all the lives crushed beneath the weight of silence."
+coverImage: "/images/songs-of-the-unheard.jpg"
 featured: true
 order: 1
 ---

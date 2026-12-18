@@ -5,6 +5,7 @@ category: "Editorial"
 date: "2025-03-01"
 publication: "Shikhar (Chief Student Editor's Note, 2024-25)"
 excerpt: "I still remember sitting in class, my mind drifting to the situation back in my home state, Manipur. Yet amidst the chaos within me, reading the war poets felt strangely comforting."
+coverImage: "/images/student-editors-pen.jpg"
 featured: false
 order: 5
 ---

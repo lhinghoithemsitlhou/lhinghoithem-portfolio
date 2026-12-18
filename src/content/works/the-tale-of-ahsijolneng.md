@@ -5,6 +5,7 @@ category: "Translation"
 date: "2026-12-09"
 publication: "Substack & Shikhar (2024-25)"
 excerpt: "Long ago, in a village nestled among the rolling hills, there lived a maiden named Ahsijolneng. She was the talk of the land, not just for her beauty, but for her kindness and wisdom."
+coverImage: "/images/tale-of-ahsijolneng.jpg"
 featured: true
 order: 3
 ---
